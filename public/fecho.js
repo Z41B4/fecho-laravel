@@ -60,3 +60,21 @@ if (form) {
     form.addEventListener('input', recalcular);
     recalcular();
 }
+
+const seletor = document.querySelector('.alternar');
+const colecao = document.querySelector('.colecao');
+if (seletor && colecao?.childElementCount) {
+    const botoes = seletor.querySelectorAll('button');
+    function exibir(modo) {
+        colecao.dataset.modo = modo;
+        botoes.forEach(botao => botao.setAttribute('aria-pressed', String(botao.dataset.modo === modo)));
+    }
+    try {
+        if (localStorage.getItem('fecho.visualizacao') === 'lista') exibir('lista');
+    } catch { /* A visualização também funciona sem armazenamento. */ }
+    botoes.forEach(botao => botao.addEventListener('click', () => {
+        exibir(botao.dataset.modo);
+        try { localStorage.setItem('fecho.visualizacao', botao.dataset.modo); } catch { /* Sessão privada. */ }
+    }));
+    seletor.hidden = false;
+}

@@ -1,7 +1,7 @@
 @php($reais = fn($n)=>\App\Services\Orcamento::reais($n))
 <section class="card documento">
 <div class="entre">
-<strong class="codigo">PROPOSTA &nbsp; / &nbsp; {{ $p->codigo() }}</strong>
+<strong class="codigo micro"><img src="/fecho.svg" width="23" alt=""> PROPOSTA &nbsp; / &nbsp; {{ $p->codigo() }}</strong>
 <em class="tag {{ $p->situacao() }}">{{ \App\Models\Proposta::ROTULOS[$p->situacao()] }}</em>
 </div>
 <h1>{{ $p->titulo }}</h1>

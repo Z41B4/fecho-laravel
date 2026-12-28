@@ -1,6 +1,11 @@
 @props(['name','size'=>20])
 @php
 $paths=[
+'list'=>'M4 5h1m4 0h12M4 12h1m4 0h12M4 19h1m4 0h12',
+'diagonal'=>'M5 19 19 5M6 5h13v13',
+'clock'=>'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2',
+'folder'=>'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z',
+'grid'=>'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
 'home'=>'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
 'docs'=>'M6 2h8l5 5v15H5V2zM14 2v6h5M9 12h6M9 16h5',
 'users'=>'M12 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM1 20v-1q0-4 7-4t7 4v1M16 5q5 3 0 6M18 15q5 1 5 5',

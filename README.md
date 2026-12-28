@@ -1,15 +1,18 @@
 # Fecho · Propostas comerciais
 
 [![Testes](https://github.com/Z41B4/fecho-laravel/actions/workflows/testes.yml/badge.svg)](https://github.com/Z41B4/fecho-laravel/actions)
-[Editor de orçamento](docs/editor.png) · [Visão do cliente](docs/cliente.png) · [Painel mobile](docs/celular.png)
+
+[Login](docs/login.png) · [Propostas em lista](docs/lista.png) · [Clientes](docs/clientes.png) · [Editor](docs/editor.png) · [Visão do cliente](docs/cliente.png) · [Painel no celular](docs/celular.png)
 
 Fecho é um projeto de estudo em **Laravel 13, PHP, Blade e SQLite**. Um freelancer monta um orçamento com vários serviços, compartilha um link e acompanha a resposta do cliente. O cliente pode aprovar ou recusar sem precisar abrir uma conta.
 
 ![Painel com valores aprovados, propostas em aberto e distribuição por situação](docs/painel.png)
 
+No painel, clique em uma situação na legenda do gráfico para filtrar as propostas. Os botões ao lado de **Propostas recentes** alternam entre pastas coloridas por cliente e uma lista compacta. O navegador lembra a última escolha.
+
 ## Rodar localmente
 
-Use PHP 8.4.1 ou superior em ambiente de 64 bits, Composer 2 e as extensões PDO SQLite, mbstring, DOM e XML. O CSS e o JavaScript ficam em `public/`, sem etapa de compilação.
+Use PHP 8.4.1 ou superior em ambiente de 64 bits, Composer 2 e as extensões PDO SQLite, mbstring, DOM e XML. O CSS e o JavaScript ficam em `public/`, sem etapa de compilação. As fontes [DM Sans](public/fonts/dmsans-OFL.txt) e [Newsreader](public/fonts/newsreader-OFL.txt) são servidas localmente.
 
 ```bash
 git clone https://github.com/Z41B4/fecho-laravel.git
@@ -53,7 +56,7 @@ Abra [localhost:9050](http://127.0.0.1:9050) e clique em **Criar conta**. O coma
 composer test
 ```
 
-O PHPUnit executa os testes de funcionalidade com SQLite em memória. O [GitHub Actions](.github/workflows/testes.yml) também usa Playwright para testar o fluxo no Chrome com duas sessões independentes. Python só é necessário para esse teste opcional.
+O PHPUnit executa os testes de funcionalidade com SQLite em memória. O [GitHub Actions](.github/workflows/testes.yml) também usa Playwright para testar o fluxo no Chrome com duas sessões independentes, conferir a impressão e verificar a largura das páginas em telas a partir de 320 pixels. Python só é necessário para esse teste opcional.
 
 Para rodá-lo em outro terminal com o servidor local ativo, use uma base de demonstração. O teste cria uma conta e registros fictícios.
 

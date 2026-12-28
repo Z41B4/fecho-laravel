@@ -1,13 +1,16 @@
-<div class="linha cab"><span>Proposta</span><span>Cliente</span><span>Validade</span><span>Valor</span><span>Situação</span></div>
-@forelse($lista as $p)
-<a class="linha registro" href="{{ route('propostas.ver',$p->id) }}">
-<div><b>{{ $p->titulo }}</b><small>{{ $p->codigo() }}</small></div>
-<span>{{ $p->cliente->nome }}</span>
-<span>{{ $p->validade->format('d/m/Y') }}</span>
-<b>{{ \App\Services\Orcamento::reais($p->total) }}</b>
-<span><em class="tag {{ $p->situacao() }}">{{ \App\Models\Proposta::ROTULOS[$p->situacao()] }}</em></span>
-<x-icon name="next" size="15"/>
-</a>
-@empty
-<div class="vazia">Nenhuma proposta encontrada.</div>
-@endforelse
+<div class="colecao" data-modo="pastas">
+    @foreach($lista as $p)
+        <a class="registro" href="{{ route('propostas.ver',$p->id) }}" data-cor="{{ ($p->cliente_id-1)%6 }}">
+            <span class="aba micro"><x-icon name="docs" size="14"/>{{ $p->codigo() }}</span>
+            <span class="ficha">
+                <span class="rotulo">{{ $p->cliente->nome }}</span>
+                <b class="projeto">{{ $p->titulo }}</b>
+                <span class="valor">{{ \App\Services\Orcamento::reais($p->total) }}</span>
+                <span class="prazo"><x-icon name="calendar" size="14"/>{{ $p->validade->format('d/m/Y') }}</span>
+                <em class="tag {{ $p->situacao() }}">{{ \App\Models\Proposta::ROTULOS[$p->situacao()] }}</em>
+                <x-icon name="diagonal" size="18"/>
+            </span>
+        </a>
+    @endforeach
+</div>
+@if($lista->isEmpty())<div class="vazia">Nenhuma proposta encontrada.</div>@endif

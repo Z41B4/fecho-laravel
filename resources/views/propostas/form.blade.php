@@ -1,7 +1,7 @@
 @extends('base')
 @section('titulo',$p->exists?'Editar proposta':'Nova proposta')
 @section('conteudo')
-<header><div><h1>@yield('titulo')</h1><p>Detalhe os serviços e confira o total.</p></div>
+<header><h1>@yield('titulo')<span>.</span></h1>
 <a class="link" href="{{ route('propostas.lista') }}"><x-icon name="back" size="16"/>Propostas</a></header>
 @if($clientes->isEmpty())
 <section class="card vazia"><h2>Para quem é a proposta?</h2><p>Primeiro, adicione um cliente à sua conta.</p>
@@ -16,7 +16,7 @@
 @csrf
 @if($p->exists) @method('PUT') @endif
 <section class="card campos">
-<h2>Dados da proposta</h2>
+<h2><span class="numero">01</span>Dados da proposta</h2>
 <label>Título do projeto<input required minlength="2" maxlength="90" placeholder="Ex. Identidade visual" name="titulo" value="{{ old('titulo',$p->titulo) }}"></label>
 <div class="dupla">
 <label>Cliente<select name="cliente_id" required>
@@ -29,7 +29,7 @@
 </div>
 </section>
 <section class="card campos">
-<h2>Serviços</h2>
+<h2><span aria-hidden="true" class="numero">02</span>Serviços</h2>
 <div id="linhas">
 @foreach(array_values($linhas) as $i=>$item)
 <div class="item">
@@ -41,7 +41,7 @@
 @endforeach
 </div>
 <button class="link" id="adicionar" type="button"><x-icon name="plus" size="16"/>Adicionar serviço</button>
-<div class="dupla final">
+</section><section class="card campos"><h2><span class="numero">03</span>Condições</h2><div class="dupla final">
 <label>Condições e observações<textarea rows="5" name="observacoes" maxlength="1500" placeholder="Prazo de execução, pagamento e revisões">{{ old('observacoes',$p->observacoes) }}</textarea></label>
 <div class="soma">
 <label>Desconto (R$)<input id="desconto" name="desconto" maxlength="10" inputmode="decimal" pattern="[0-9]{1,7}([,.][0-9]{1,2})?" placeholder="0,00" value="{{ old('desconto',$p->exists?$moeda($p->desconto):'') }}"></label>
