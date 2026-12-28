@@ -15,10 +15,17 @@ jobs:
           php-version: '8.4'
           extensions: mbstring, pdo_sqlite, dom, xml, xmlwriter
           coverage: none
-      - name: Instalar e preparar o Laravel
-        run: |
-          composer install --no-progress --prefer-dist --no-interaction
-          composer setup
+      - name: Localizar cache de pacotes
+        id: composer
+        run: echo "path=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v5
+        with:
+          path: ${{ steps.composer.outputs.path }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('composer.lock') }}
+      - name: Instalar dependências
+        run: composer install --no-progress --prefer-dist --no-interaction
+      - name: Preparar ambiente e banco SQLite
+        run: composer --no-interaction setup
       - name: Testar regras de negócio
         run: composer test
       - uses: actions/setup-python@v6
