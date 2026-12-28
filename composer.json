@@ -2,12 +2,14 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "z41b4/fecho-laravel",
     "type": "project",
-    "description": "Orçamentos e aprovação de propostas para freelancers.",
+    "description": "Marketplace de serviços e oportunidades com propostas, contratos e avaliações.",
     "license": "MIT",
     "require": {
-        "php": "^8.4.1",
+        "php": "^8.3",
+        "ext-pdo_sqlite": "*",
         "laravel/framework": "^13.17",
-        "ext-pdo_sqlite": "*"
+        "laravel/reverb": "^1.15",
+        "laravel/sanctum": "^4.5"
     },
     "require-dev": {
         "mockery/mockery": "^1.6",
@@ -44,7 +46,10 @@
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
-        "sort-packages": true
+        "sort-packages": true,
+        "platform": {
+            "php": "8.3.6"
+        }
     },
     "minimum-stability": "stable",
     "prefer-stable": true

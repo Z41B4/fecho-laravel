@@ -15,7 +15,10 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/sair', [ContaController::class, 'sair'])->name('sair');
-    Route::get('/', [PainelController::class, 'inicio'])->name('inicio');
+});
+require __DIR__.'/mercado.php';
+Route::middleware(['auth', 'can:orcamentos'])->group(function () {
+    Route::get('/orcamentos', [PainelController::class, 'inicio'])->name('orcamentos');
     Route::post('/exemplos', [PainelController::class, 'exemplos'])->name('exemplos');
     Route::get('/clientes', [PainelController::class, 'clientes'])->name('clientes');
     Route::post('/clientes', [PainelController::class, 'adicionar'])->name('clientes.salvar');

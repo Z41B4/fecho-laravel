@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 165" stroke="#201f1b" stroke-width="3" fill="#fffcf1" stroke-linecap="round" stroke-linejoin="round">
+<defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M1 0v5" stroke-width="2"/></pattern><path id="s" d="M0-12Q2-2 10 0Q2 2 0 12Q-2 2-10 0Q-2-2 0-12" fill="#201f1b" stroke="none"/></defs>
+<use href="#s" x="29" y="98"/><use href="#s" transform="translate(207 56) scale(.8)"/><use href="#s" transform="translate(48 64) scale(.55)"/>
+<ellipse cx="125" cy="148" rx="68" ry="3" stroke="none" fill="#201f1b"/>
+<g transform="rotate(-12 120 85)">
+<rect x="72" y="30" width="104" height="107" rx="7" fill="#201f1b"/><rect x="66" y="24" width="104" height="107" rx="7"/>
+<path d="M75 113h85v9H75z" fill="url(#h)"/>
+<g transform="translate(118 70)" fill="#ff582e"><ellipse rx="12" ry="23" cy="-20" transform="rotate(0)"/><ellipse rx="12" ry="23" cy="-20" transform="rotate(45)"/><ellipse rx="12" ry="23" cy="-20" transform="rotate(90)"/><ellipse rx="12" ry="23" cy="-20" transform="rotate(135)"/><ellipse rx="12" ry="23" cy="-20" transform="rotate(180)"/><ellipse rx="12" ry="23" cy="-20" transform="rotate(225)"/><ellipse rx="12" ry="23" cy="-20" transform="rotate(270)"/><ellipse rx="12" ry="23" cy="-20" transform="rotate(315)"/><circle r="19" fill="#ffe080"/><path d="M-6-6v6M5-6v6M-8 5q7 10 16-1" fill="none"/></g>
+</g><path d="m157 76 43 23-18 3 9 22-12 5-10-22-14 13Z"/><path d="m166 65 9-12m-15 6v-9m17 19 10-4" stroke="#eb4826"/>
+</svg>

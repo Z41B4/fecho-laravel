@@ -5,7 +5,7 @@ import secrets
 
 from playwright.sync_api import expect, sync_playwright
 
-url = os.getenv("FECHO_URL", "http://127.0.0.1:9050")
+url = os.getenv("FECHO_URL", "http://127.0.0.1:9019")
 
 
 def responsivo(page):
@@ -42,9 +42,10 @@ def fluxo(browser):
     page.get_by_label("Confirmar senha").fill(senha)
     page.get_by_text("Criar minha conta").click()
     responsivo(page)
+    page.goto(url + "/orcamentos")
     page.get_by_text("Carregar exemplos").click()
     expect(page.locator(".registro")).to_have_count(6)
-    page.goto(url)
+    page.goto(url + "/orcamentos")
     foto(page, "painel")
     responsivo(page)
     page.set_viewport_size({"width": 390, "height": 820})
@@ -105,7 +106,7 @@ def fluxo(browser):
     expect(cliente.locator(".tag")).to_have_text("Aprovada")
     page.reload()
     expect(page.locator(".resposta")).to_contain_text("Podemos começar")
-    page.get_by_text("Visão geral").click()
+    page.goto(url + "/orcamentos")
     expect(page.locator(".hero strong")).to_contain_text("20.450,00")
     print(
         "OK - cadastro, painel, busca, cálculos, link externo e aprovação em outra sessão."

@@ -47,9 +47,10 @@ class FechoTest extends TestCase
 
     public function test_login_e_logout(): void
     {
-        $this->get('/')->assertRedirect('/entrar');
+        $this->get('/')->assertOk();
+        $this->get('/orcamentos')->assertRedirect('/entrar');
         $this->post('/cadastro', [
-            'name' => 'Bia', 'email' => 'Bia@example.com', 'password' => 'teste-12345', 'password_confirmation' => 'teste-12345',
+            'papel' => 'freelancer', 'name' => 'Bia', 'email' => 'Bia@example.com', 'password' => 'teste-12345', 'password_confirmation' => 'teste-12345',
         ])->assertRedirect('/');
         $this->assertAuthenticated();
         $this->post('/sair')->assertRedirect('/entrar');
@@ -86,7 +87,7 @@ class FechoTest extends TestCase
         $ana = $this->conta();
         $p = $this->rascunho($ana);
         $dados = $this->dados($ana);
-        $this->actingAs($this->conta())->get('/')->assertDontSee($p->titulo);
+        $this->actingAs($this->conta())->get('/orcamentos')->assertDontSee($p->titulo);
         $this->get('/clientes')->assertDontSee('Loja A');
         $this->get('/propostas?q=Loja')->assertDontSee('Loja A');
         $this->get('/propostas/'.$p->id)->assertNotFound();
@@ -123,7 +124,7 @@ class FechoTest extends TestCase
         $this->get($link)->assertSee('Aprovada')->assertDontSee('<script>alert(1)</script>', false);
         $this->assertSame('aprovada', $p->refresh()->estado);
         $this->actingAs($user)->post('/propostas/'.$p->id.'/revogar')->assertConflict();
-        $this->get('/')->assertViewHas('valor', 3225);
+        $this->get('/orcamentos')->assertViewHas('valor', 3225);
     }
 
     public function test_prazo_termina_a_meia_noite_de_sao_paulo(): void
@@ -146,7 +147,7 @@ class FechoTest extends TestCase
         $p = $this->rascunho($user);
         $link = $this->compartilhar($p);
         $this->post($link, ['estado' => 'recusada'])->assertRedirect();
-        $this->get('/')->assertViewHas('valor', 0)->assertViewHas('pendente', 0)->assertSee('Recusada');
+        $this->get('/orcamentos')->assertViewHas('valor', 0)->assertViewHas('pendente', 0)->assertSee('Recusada');
     }
 
     public function test_exemplos_so_em_conta_vazia(): void
@@ -154,6 +155,6 @@ class FechoTest extends TestCase
         $this->actingAs($this->conta())->post('/exemplos')->assertRedirect();
         $this->post('/exemplos')->assertConflict();
         $this->assertDatabaseCount('propostas', 12);
-        $this->get('/')->assertSee('R$ 14.450,00')->assertSee('R$ 15.900,00');
+        $this->get('/orcamentos')->assertSee('R$ 14.450,00')->assertSee('R$ 15.900,00');
     }
 }

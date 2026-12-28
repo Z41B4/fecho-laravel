@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 165" stroke="#201f1b" stroke-width="3" fill="#fffcf1" stroke-linecap="round" stroke-linejoin="round">
+<defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M1 0v5" stroke-width="2"/></pattern><path id="s" d="M0-12Q2-2 10 0Q2 2 0 12Q-2 2-10 0Q-2-2 0-12" fill="#201f1b" stroke="none"/></defs>
+<use href="#s" x="29" y="98"/><use href="#s" transform="translate(207 56) scale(.8)"/><use href="#s" transform="translate(48 64) scale(.55)"/>
+<ellipse cx="125" cy="148" rx="68" ry="3" stroke="none" fill="#201f1b"/>
+<g transform="rotate(-8 116 85)"><rect x="57" y="60" width="131" height="77" rx="8" fill="#201f1b"/><rect x="52" y="54" width="131" height="77" rx="8"/><path d="m52 53 127-27 5 20L56 73Z" fill="#201f1b"/><path d="m70 50 17 14m12-20 18 14m12-20 17 14m11-20 17 13" stroke="#fff" stroke-width="11"/><circle cx="119" cy="98" r="27" fill="#ff6234"/><path d="M112 84v28l21-14Z"/></g><path d="M183 23l13-11m-1 20 16-2" fill="none"/>
+</svg>

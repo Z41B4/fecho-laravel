@@ -28,7 +28,7 @@ class PainelController extends Controller
     {
         $exemplos->carregar($request->user());
 
-        return to_route('inicio')->with('aviso', 'Dados fictícios adicionados para explorar o painel.');
+        return to_route('orcamentos')->with('aviso', 'Dados fictícios adicionados para explorar o painel.');
     }
 
     public function clientes(Request $request)

@@ -1,0 +1,163 @@
+/* Navegação */
+.mercado {display:flex;justify-content:space-between;gap:20px}
+.mercado nav {gap:clamp(16px,2.2vw,36px)}
+.usuario,.usuario summary,.identidade,.rodape,.linha,.mini,.atalhos,.autor,.filtros,.escrever {display:flex;align-items:center;gap:12px}
+.usuario {gap:20px}
+.usuario .btn {min-height:40px;padding:10px 19px}
+.usuario a:hover,.atalhos a:hover,.relato summary:hover {color:#b63417}
+.usuario a.btn:hover {color:white}
+.sino,.menu {position:relative}
+.sino i {width:10px;height:10px;border-radius:50%;background:var(--laranja);position:absolute;right:-2px;top:0;border:1px solid var(--papel)}
+summary {cursor:pointer;list-style:none}
+summary::-webkit-details-marker {display:none}
+.usuario summary {gap:6px}
+.menu>div {position:absolute;right:0;top:calc(100% + 10px);z-index:5;border:1px solid var(--linha);background:#fffefa;box-shadow:0 12px 35px #3220121a;width:228px;padding:18px;border-radius:12px;overflow-wrap:anywhere}
+.menu a,.menu form {display:block;padding:10px 0;border-top:1px solid var(--linha);font-size:14px}
+.menu small {margin:0 0 15px}
+.menu form {padding-bottom:0}
+.escolha {display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.escolha label {padding:12px;border:1px solid var(--linha);border-radius:10px;display:flex;align-items:center;gap:9px;cursor:pointer}
+.escolha input {margin:0;width:15px;accent-color:var(--tinta)}
+.escolha label:has(:checked) {background:#f9dfac;border-color:var(--tinta)}
+/* Mural */
+.vitrine,.bemvindo {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:65px 0 55px;border-bottom:1px solid var(--tinta)}
+.vitrine h1 {font-size:clamp(56px,5.4vw,82px);letter-spacing:-.054em;line-height:.99}
+.vitrine i {font-weight:420;color:var(--laranja)}
+.vitrine p {font-size:17px;max-width:480px;margin:20px 0 26px}
+.vitrine img {width:39%;margin-right:2%}
+.grade {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.grade>.vazia {grid-column:1/-1}
+.cartao,.folha {border-radius:15px;border:1px solid var(--linha);background:#fffefa;min-width:0;overflow-wrap:anywhere}
+.cartao {display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.cartao:hover,a.pessoa:hover {transform:translateY(-4px);box-shadow:0 5px 0 #25211d18;border-color:#998e7e}
+.arte {display:flex;position:relative;align-items:flex-start;padding:15px 18px;justify-content:space-between;background:var(--pasta)}
+.oficina .arte {height:158px}
+.arte img {position:absolute;left:50%;top:53%;height:92%;transform:translate(-50%,-50%);max-width:60%}
+.arte svg {margin-top:3px}
+.etiqueta,.situacao {border-radius:18px;padding:5px 11px;background:#fffefabf;font-weight:650;line-height:1.35;font-size:12px;position:relative;z-index:1}
+.conteudo,.pessoa {display:flex;flex-direction:column;gap:14px;padding:20px 22px;flex:1}
+.rodape {justify-content:space-between;border-top:1px dashed #b6b0a4;padding-top:15px;margin-top:auto;gap:8px}
+.rodape span {font-size:13px;flex:none;color:#544e44}
+.rodape strong {font-size:18px;letter-spacing:-.045em}
+.conteudo p {margin:0 0 8px}
+.conteudo small {margin:0}
+.conteudo h3,.pessoa h3 {font-size:22px;letter-spacing:-.038em;line-height:1.23;margin-bottom:7px}
+.identidade {font-size:14px;gap:9px}
+.identidade b {min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.nota {margin-left:auto;font-size:13px;flex:none}
+.avatar {object-fit:cover;background:var(--pasta,#edd7b0)}
+.identidade .avatar {width:30px;height:30px;font-size:13px}
+.filtros {border-block:1px solid var(--linha);padding:19px 0;flex-wrap:wrap;margin:22px 0}
+.filtros input,.filtros select {width:auto;flex:1 1 140px}
+.filtros input:first-child {flex:3 1 230px}
+.resultados {margin:18px 0;font-size:14px;color:var(--secundaria)}
+/* Painel */
+.bemvindo {padding:22px 0;min-height:250px}
+.bemvindo h1 {margin:18px 0;font-size:clamp(46px,4.8vw,72px);overflow-wrap:anywhere}
+.bemvindo>div,.linha>div,.mini>div,.divisao>*,.dois>* {min-width:0;overflow-wrap:anywhere}
+.bemvindo>img {width:33%;margin-right:5%}
+.numeros {padding:24px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--tinta)}
+.numeros>* {padding-left:13%;border-left:1px solid var(--linha);overflow-wrap:anywhere}
+.numeros>:first-child {padding:0;border:none}
+.numeros b {font-size:clamp(23px,2.2vw,34px);letter-spacing:-.05em;line-height:1.3}
+.numeros small {font-size:14px;margin:0 0 6px}
+.numeros a:hover b,.autor:hover span:last-child {color:#b43d1b}
+.dois,.divisao {display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:start}
+.mini,.linha {padding:17px 0;border-bottom:1px solid var(--linha)}
+.mini {background:var(--pasta);border-radius:4px 14px 14px 14px;padding:14px 18px;margin:13px 0;position:relative;border:none}
+.mini:before {content:'';position:absolute;left:0;top:-6px;width:24%;height:9px;background:inherit;border-radius:6px 10px 0 0}
+.mini:hover,.linha:hover {box-shadow:0 1px var(--tinta)}
+.mini>:last-child,.linha>:last-child {margin-left:auto}
+.linha small,.mini small {margin-top:2px}
+.situacao {background:#eae6de;max-width:39%;text-align:center}
+.vez {background:#fce4a2}
+.atalhos {gap:20px;flex-wrap:wrap;font-size:14px;font-weight:600;margin:19px 0 0}
+/* Perfil, anúncios e sala da negociação */
+.folha {padding:28px}
+.folha+.folha {margin-top:12px}
+.grade .folha {margin:0}
+.editor,.acordo {max-width:800px;margin:auto}
+.pessoa .avatar {width:54px;height:54px;font-size:20px}
+.divisao {grid-template-columns:minmax(0,1fr) minmax(330px,34%);gap:4%}
+.banner {display:flex;align-items:center;gap:12px;background:var(--pasta);justify-content:space-between;padding:6% 5%;border-radius:14px}
+.banner img {width:30%}
+.banner h1 {font-size:clamp(34px,3.45vw,52px);margin-top:15px}
+.autor {justify-content:space-between;margin:20px 0 32px;padding:0 0 22px;border-bottom:1px solid var(--linha);flex-wrap:wrap}
+.autor>span {font-size:14px}
+.texto {white-space:pre-wrap;overflow-wrap:anywhere;color:var(--tinta);line-height:1.65}
+p.texto {margin-top:16px;font-size:16px}
+.ferramentas-mesa {display:flex;flex-direction:column;gap:15px}
+.ferramentas-mesa h2 {font-family:DM,sans-serif;letter-spacing:-.055em;font-weight:670;font-size:34px;margin:6px 0}
+.ferramentas-mesa>div:first-child {padding:0 0 20px;border-bottom:1px dashed #aeaa9e}
+.ferramentas-mesa .link {margin-top:10px}
+.ferramentas-mesa .btn {width:100%}
+.ferramentas-mesa .campos {gap:12px}
+.ferramentas-mesa .dupla {grid-template-columns:1.5fr 1fr;gap:10px}
+details .campos {margin-top:15px}
+.relato summary {font-size:13px;color:var(--secundaria);text-decoration:underline}
+.titulomesa {margin-bottom:26px;font-size:clamp(36px,4vw,58px);overflow-wrap:anywhere}
+.batepapo {padding:20px}
+.batepapo .identidade {border-bottom:1px solid var(--linha);padding-bottom:14px}
+.historico {overflow-y:auto;height:clamp(300px,48vh,540px);display:flex;flex-direction:column;gap:12px;padding:22px 12px 22px 0}
+.evento {align-self:start;max-width:88%;padding:11px 15px;border-radius:4px 15px 15px;background:#eeeae2;font-size:14px}
+.evento.meu {align-self:end;border-radius:15px 4px 15px 15px;background:#dbead6}
+.evento.marco {background:#f9ebbd;border-left:3px solid #dca341}
+.evento.marco.meu {border-left:none;border-right:3px solid #dca341}
+.evento small {margin:0 0 4px;font-size:12px}
+.escrever {border-top:1px solid var(--linha);padding-top:15px}
+.escrever .btn {padding:14px}
+@media(max-width:1040px) {
+    .grade {gap:16px}
+    .vitrine h1 {font-size:5.5vw}
+    .conteudo {padding:16px}
+    .rodape strong {font-size:16px}
+    .oficina .arte {height:132px}
+    .arte img {height:80%;top:59%}
+}
+@media(max-width:900px) {
+    .mercado {display:grid;grid-template-columns:1fr auto;gap:7px 10px;padding:19px 0 5px}
+    .mercado nav {grid-row:2;grid-column:1/-1;justify-content:start;flex-wrap:wrap;gap:2px 18px}
+    .mercado nav a {font-size:14px}
+    .usuario {gap:15px}
+    .grade {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dois,.divisao {grid-template-columns:1fr;gap:20px}
+    .ferramentas-mesa {max-width:100%}
+    .numeros {grid-template-columns:1fr 1fr;row-gap:20px}
+    .numeros>:nth-child(3) {padding:0;border:none}
+    .bemvindo>img {width:28%;margin-right:0}
+}
+@media(max-width:680px) {
+    .vitrine,.bemvindo {position:relative;padding:35px 0}
+    .vitrine {flex-direction:column}
+    .vitrine h1 {font-size:clamp(36px,8.6vw,52px)}
+    .vitrine img {width:68%;margin-top:6px}
+    .vitrine p {font-size:15px}
+    .bemvindo>img {position:absolute;right:0;top:38px;width:32%}
+    .bemvindo h1 {max-width:68%;font-size:38px}
+    .grade {grid-template-columns:minmax(0,1fr)}
+    .oficina .arte {height:158px}
+    .arte img {height:89%;top:54%}
+    .usuario .btn {padding:8px 11px}
+    .usuario .btn svg {display:none}
+    .usuario {gap:10px}
+    .numeros small {font-size:12px}
+    .numeros>* {padding-left:8%}
+    .numeros b {font-size:21px}
+    .linha {font-size:14px;gap:7px}
+    .linha .avatar {display:none}
+    .folha {padding:18px}
+    .editor .dupla,.acordo .dupla {grid-template-columns:1fr}
+    .banner img {display:none}
+    .divisao:has(.banner) .ferramentas-mesa {grid-row:2}
+    .historico {height:330px}
+    .mercado nav {gap:1px 13px}
+    .mercado nav a,.atalhos {font-size:13px}
+    .escolha label {padding:9px;font-size:13px}
+    .escolha {gap:5px}
+    .filtros input,.filtros select {flex-basis:100%}
+    .filtros .btn {width:100%}
+}
+@media print {
+    .noprint,.mercado {display:none!important}
+    .acordo {border:none;box-shadow:none}
+}

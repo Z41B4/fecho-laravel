@@ -12,6 +12,7 @@ class ContaController extends Controller
     {
         $request->merge(['email' => $request->string('email')->lower()->toString()]);
         $dados = $request->validate([
+            'papel' => 'required|in:freelancer,empresa',
             'name' => 'required|string|min:2|max:60',
             'email' => 'required|email|max:150|unique:users,email',
             'password' => 'required|string|min:8|max:72|confirmed',
@@ -23,7 +24,10 @@ class ContaController extends Controller
             'name.min' => 'Informe o seu nome.',
             'required' => 'Preencha todos os campos.',
         ]);
-        Auth::login(User::create($dados));
+        $conta = new User(collect($dados)->except('papel')->all());
+        $conta->papel = $dados['papel'];
+        $conta->save();
+        Auth::login($conta);
         $request->session()->regenerate();
 
         return to_route('inicio');

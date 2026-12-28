@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 165" stroke="#201f1b" stroke-width="3" fill="#fffcf1" stroke-linecap="round" stroke-linejoin="round">
+<defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M1 0v5" stroke-width="2"/></pattern><path id="s" d="M0-12Q2-2 10 0Q2 2 0 12Q-2 2-10 0Q-2-2 0-12" fill="#201f1b" stroke="none"/></defs>
+<use href="#s" x="29" y="98"/><use href="#s" transform="translate(207 56) scale(.8)"/><use href="#s" transform="translate(48 64) scale(.55)"/>
+<ellipse cx="125" cy="148" rx="68" ry="3" stroke="none" fill="#201f1b"/>
+<g transform="rotate(9 120 84)"><path d="M72 29h92v105H72Z" fill="#201f1b"/><path d="M65 22h92v105H65Z"/><path d="M77 40h46M77 55h65M77 70h39M77 86h29M77 101h55" stroke-width="4"/></g><g transform="rotate(35 153 83)"><rect x="139" y="14" width="26" height="104" rx="6" fill="#fc5938"/><path d="M139 32h26v10h-26Z"/><path d="M139 112h26l-13 30Z" fill="#ffda77"/><path d="m148 132 4 10 4-10Z" fill="#201f1b"/><path d="M146 46v60m9-60v60"/></g><path d="M97 133q35-10 28 0t53-5" stroke="#f14524" fill="none"/>
+</svg>

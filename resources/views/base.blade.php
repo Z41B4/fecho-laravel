@@ -7,24 +7,14 @@
     <link rel="icon" href="/fecho.svg">
     <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/estilo.css">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="stylesheet" href="/mercado.css">
+    <script defer src="/mercado.js"></script>
     <script src="/fecho.js" defer></script>
 </head>
 <body class="@yield('modo','interno')">
 @unless(View::hasSection('modo'))
-    <div class="topo">
-        <a class="marca" href="{{ route('inicio') }}"><img src="/fecho.svg" alt="">Fecho</a>
-        <nav aria-label="Principal">
-            @foreach(['inicio'=>'Visão geral','propostas.lista'=>'Propostas','clientes'=>'Clientes'] as $rota=>$nome)
-                <a href="{{ route($rota) }}" @if(request()->routeIs(explode('.',$rota)[0].'*') || request()->routeIs($rota)) aria-current="page" @endif>{{ $nome }}</a>
-            @endforeach
-        </nav>
-        <form class="perfil" action="{{ route('sair') }}" method="post">
-            @csrf
-            <span class="avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name,0,1)) }}</span>
-            <b>{{ auth()->user()->name }}</b>
-            <button title="Sair" aria-label="Sair"><x-icon name="exit" size="18"/></button>
-        </form>
-    </div>
+    @include('mercado.topo')
 @endunless
 <main>
     @if(session('aviso'))<div class="alerta" role="status">{{ session('aviso') }}</div>@endif

@@ -12,7 +12,7 @@ jobs:
           persist-credentials: false
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.3'
           extensions: mbstring, pdo_sqlite, dom, xml, xmlwriter
           coverage: none
       - name: Localizar cache de pacotes
@@ -34,8 +34,9 @@ jobs:
       - name: Testar proposta e resposta em sessões separadas
         run: |
           python -m pip install playwright
-          php -S 127.0.0.1:9050 -t public > "$RUNNER_TEMP/fecho.log" 2>&1 &
+          php -S 127.0.0.1:9019 -t public > "$RUNNER_TEMP/fecho.log" 2>&1 &
           server=$!
           trap 'kill "$server" || true' EXIT
-          curl --retry 6 --retry-connrefused -fs http://127.0.0.1:9050/entrar >/dev/null
+          curl --retry 6 --retry-connrefused -fs http://127.0.0.1:9019/entrar >/dev/null
           CHROME_BIN="$(command -v google-chrome)" python tests/fluxo.py
+          CHROME_BIN="$(command -v google-chrome)" python tests/mercado.py
